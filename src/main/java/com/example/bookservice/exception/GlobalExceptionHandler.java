@@ -12,4 +12,11 @@ public class GlobalExceptionHandler {
     public String handleBookNotFound(BookNotFoundException ex){
         return ex.getMessage();
     }
+
+    @ExceptionHandler(BookAlreadyExistsException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public String handleBookAlreadyExists(BookAlreadyExistsException ex){
+        return ex.getMessage();
+    }
+
 }
