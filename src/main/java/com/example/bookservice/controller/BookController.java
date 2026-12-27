@@ -23,22 +23,22 @@ public class BookController {
         return bookService.getAllBook();
     }
 
-    @GetMapping("/book/{id}")
+    @GetMapping("/books/{id}")
     public BookResponseDto getBookById(@PathVariable Long id){
         return bookService.getBookById(id);
     }
 
-    @PostMapping("/book")
+    @PostMapping("/books")
     public BookResponseDto createBook(@Valid @RequestBody BookRequestDto requestDto){
         return bookService.createBook(requestDto);
     }
 
-    @PutMapping("/book/{id}")
+    @PutMapping("/books/{id}")
     public BookResponseDto updateBook(@PathVariable Long id, @Valid @RequestBody BookRequestDto dto) {
         return bookService.updateBook(id,dto);
     }
 
-    @DeleteMapping("/book/{id}")
+    @DeleteMapping("/books/{id}")
     public void deleteBook(@PathVariable Long id){
         bookService.deleteBook(id);
     }
