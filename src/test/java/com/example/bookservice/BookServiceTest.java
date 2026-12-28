@@ -10,9 +10,12 @@ import com.example.bookservice.repository.BookRepository;
 import com.example.bookservice.service.BookService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -29,7 +32,7 @@ public class BookServiceTest {
     @Mock
     BookMapper bookMapper;
 
-    @Mock
+    @InjectMocks
     BookService bookService;
 
     @Test
@@ -94,6 +97,31 @@ public class BookServiceTest {
         assertThrows(BookAlreadyExistsException.class, () -> bookService.createBook(requestDto));
     }
 
+    @Test
+    void getAllBook_whenListOfBookAlreadyExist_shouldReturnAllBook(){
+        //Arrange
+        Book book1 = new Book(3L,"Harry Potter and the Goblet of Fire","J.K.Rowling",2001);
+        Book book2 = new Book(4L, "Harry Potter and half-blood prince","J.K.Rowling",2005);
+        List<Book> allBook = List.of(book1,book2);
+
+        BookResponseDto dto1 = new BookResponseDto(3L,"Harry Potter and the Goblet of Fire","J.K.Rowling",2001);
+        BookResponseDto dto2 = new BookResponseDto(4L, "Harry Potter and half-blood prince","J.K.Rowling",2005);
+        List<BookResponseDto> dtoBook = List.of(dto1,dto2);
+
+
+        when(bookRepository.findAll()).thenReturn(allBook);
+        when(bookMapper.toDto(book1)).thenReturn(dto1);
+        when(bookMapper.toDto(book2)).thenReturn(dto2);
+
+        //Act
+        List<BookResponseDto> actualDto = bookService.getAllBook();
+
+        //Assert
+        assertEquals(dtoBook,actualDto);
+        verify(bookRepository).findAll();
+        verify(bookMapper).toDto(book1);
+        verify(bookMapper).toDto(book2);
+    }
 
 
 
